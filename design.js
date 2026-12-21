@@ -29,6 +29,47 @@
   }
   lamp.addEventListener('click', () => illuminate(!lightsOn));
 
+  const times = [...hero.querySelectorAll('[data-sky]')];
+  times.forEach(button => button.addEventListener('click', () => {
+    facade.dataset.time = button.dataset.sky;
+    times.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  }));
+
+  // Reflected light paths measured across the pool, from left to right.
+  const water = facade.querySelector('canvas');
+  const ctx = water.getContext('2d');
+  const glints = [70, 165, 206, 447, 535, 649, 859];
+  let visible = false, tick = 0, last = 0;
+  function ripple(now) {
+    tick = requestAnimationFrame(ripple);
+    if (now - last < 42) return;
+    last = now;
+    const t = now / 1000;
+    ctx.clearRect(0, 0, water.width, water.height);
+    ctx.fillStyle = '#ffe4a3';
+    for (let y = 2; y < 208; y += 2) {
+      const depth = 1 + y / 65;
+      for (const x of glints) {
+        const phase = x * .32 + y * 1.71;
+        const swell = Math.sin(phase + t * 2) + Math.cos(x + y * .21 - t * 3);
+        const shine = Math.max(0, Math.sin(phase * 2 + t * 3.2));
+        ctx.globalAlpha = shine * (.64 - .0027 * y);
+        ctx.fillRect(x + swell * depth * 4 - 6, y + swell, (4 + 12 * shine) * depth, depth * .72);
+      }
+    }
+  }
+  function syncWater() {
+    cancelAnimationFrame(tick);
+    if (ctx && visible && !document.hidden && !motion.matches && frame === 0 &&
+        root.dataset.design === 'cinematic') tick = requestAnimationFrame(ripple);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncWater();
+  }).observe(water);
+  motion.addEventListener('change', syncWater);
+  document.addEventListener('visibilitychange', syncWater);
+
   function displayFrame(index) {
     frame = (index + frames.length) % frames.length;
     frames.forEach((image, i) => {
@@ -37,6 +78,7 @@
     });
     hero.style.setProperty('--frame', frame);
     hero.classList.toggle('at-home', frame === 0);
+    syncWater();
     previews.forEach((preview, i) => preview.setAttribute('aria-pressed', String(frame === i)));
     if (frame === 0) illuminate(true, true);
     hero.querySelector('.frame-label').textContent = names[frame];
@@ -57,6 +99,7 @@
       }
       displayFrame(0);
     } else {
+      syncWater();
       frames[0].removeAttribute('aria-hidden');
     }
   }

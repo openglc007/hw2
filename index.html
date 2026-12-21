@@ -16,10 +16,15 @@ try {
     <div class="garden"></div>
     <div class="stairs"></div>
     <div class="lounge"></div>
-    <div class="pool"></div>
+    <div class="pool"><canvas width="900" height="208"></canvas></div>
   </div>
 </div>
 <div class="hero-shade"></div></div>
+<div class="cinema-only daylight" role="group" aria-label="Exterior time of day">
+  <button type="button" data-sky="morning" aria-pressed="false">Morning</button>
+  <button type="button" data-sky="sunset" aria-pressed="true">Sunset</button>
+  <button type="button" data-sky="night" aria-pressed="false">Night</button>
+</div>
 <button type="button" class="cinema-only arrival-light" aria-label="House lights" aria-pressed="true">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
     <path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 20h4m-3 2h2M12 17v-6l-2-2m2 2 2-2"/>
