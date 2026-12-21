@@ -1,0 +1,38 @@
+/* Extend the existing photographic room; preserve the surrounding concept designs. */
+.photo-stack{filter:none;isolation:isolate;transition:none}.color-wash,.floor-glow{display:none}
+.natural-open{opacity:1}.photo-stack .natural-closed{opacity:var(--shade-progress);transition:none}
+.photo-stack .natural-night{opacity:var(--night-state);transition:opacity .8s ease}
+.artificial-light{position:absolute;inset:0;z-index:3;opacity:var(--lighting-level,0);mix-blend-mode:screen;transition:opacity .16s linear;pointer-events:none}
+.light-interior,.light-curtains{position:absolute;inset:0}
+.light-interior{clip-path:none}
+.light-curtains{clip-path:var(--window-mask);mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--window-left) + var(--window-half)*var(--shade-progress)),transparent calc(var(--window-left) + var(--window-half)*var(--shade-progress)),transparent calc(var(--window-right) - var(--window-half)*var(--shade-progress)),#000 calc(var(--window-right) - var(--window-half)*var(--shade-progress)),#000 100%)}
+.photo-stack .light-image{filter:brightness(.76);transition:none}.photo-stack .light-cool{opacity:var(--cool-level,0);transition:opacity .18s linear}
+.photo-stack .cinema-photo{opacity:var(--cinema-state,0);clip-path:var(--screen-mask);z-index:4;filter:brightness(1.05);transition:opacity .65s ease}
+.cinema-reflection{position:absolute;inset:0;z-index:4;opacity:var(--cinema-state,0);mix-blend-mode:screen;background:radial-gradient(ellipse at 29% 78%,#6097c71c,transparent 35%);transition:opacity .65s ease}
+.vesper{--light-mask:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,43.2% 26%,91.6% 25%,91.6% 73%,43.2% 74%,43.2% 26%,0 0);--screen-mask:polygon(11.5% 28.5%,28.7% 37.1%,28.7% 60.6%,11.5% 63.5%)}
+.aurel{--light-mask:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,49.4% 24.5%,94.1% 20.5%,94.1% 62.5%,49.4% 65.5%,49.4% 24.5%,0 0);--screen-mask:polygon(21.2% 27%,36.9% 32.1%,36.9% 54.3%,21.2% 55.9%)}
+.oriven{--light-mask:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,51.5% 25.7%,90% 21.8%,90% 69.5%,51.5% 65%,51.5% 25.7%,0 0);--screen-mask:polygon(16.4% 28.9%,34.3% 33.7%,34.3% 56.9%,16.4% 57.1%)}
+/* Include the gathered drapery in the window plane to prevent a doubled fabric edge. */
+.vesper{--window-mask:polygon(32.7% 26%,100% 24.7%,100% 74%,32.7% 74%);--light-mask:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,32.7% 26%,100% 24.7%,100% 74%,32.7% 74%,32.7% 26%,0 0)}
+.aurel{--window-mask:polygon(42.4% 25.7%,100% 18.8%,100% 64%,42.4% 66.5%);--light-mask:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,42.4% 25.7%,100% 18.8%,100% 64%,42.4% 66.5%,42.4% 25.7%,0 0)}
+.oriven{--window-mask:polygon(44.5% 27%,100% 17%,100% 72%,44.5% 65.5%);--light-mask:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,44.5% 27%,100% 17%,100% 72%,44.5% 65.5%,44.5% 27%,0 0)}
+.vesper .room{--window-left:32.7%;--window-right:100%;--window-half:33.65%}.aurel .room{--window-left:42.4%;--window-right:100%;--window-half:28.8%}.oriven .room{--window-left:44.5%;--window-right:100%;--window-half:27.75%}
+.room{--climate-color:#cdd7cb;--airflow-strength:0}
+.room[data-hvac=cooling]{--climate-color:#a6daef}.room[data-hvac=heating]{--climate-color:#efc08a}.room[data-hvac=eco]{--climate-color:#c5d3b3}
+.climate-indicator{position:absolute;z-index:6;left:30px;bottom:115px;display:grid;grid-template-columns:22px 1fr;gap:6px 12px;color:var(--climate-color);padding:11px 14px;border:1px solid currentColor;background:#1020198c;backdrop-filter:blur(12px);pointer-events:none;transition:color .3s,border-color .3s;font-family:var(--sans);min-width:184px}
+.climate-mode{display:block;font-size:10px;font-weight:450;letter-spacing:.03em}.thermostat-reading{display:block;margin-top:5px;font-size:8px;opacity:.85;color:#f4f1e8;white-space:nowrap}
+.climate-symbol{font-size:21px;line-height:1.5;align-self:center;transform-origin:center}.room[data-hvac=cooling] .climate-symbol{animation:climate-fan 8s linear infinite}
+.thermostat-scale{grid-column:1/-1;background:#ffffff25;height:2px;margin-top:5px}.thermostat-scale i{display:block;background:currentColor;height:100%;width:var(--temperature-position,55%);transition:width .15s linear}
+.climate-caption{text-align:center}.setpoint-label{font-size:6px;letter-spacing:.14em;opacity:.65;display:block;margin-bottom:4px}.climate-mode-caption{font-size:8px;color:var(--climate-color);display:block;margin-top:5px}
+.airflow-field{position:absolute;z-index:5;pointer-events:none;top:24%;left:56%;width:19%;height:34%;opacity:calc(var(--airflow-strength)*.42);color:var(--climate-color);transition:opacity .4s,color .4s}
+.airflow-field svg{width:100%;height:100%;overflow:visible}.airflow-field path{stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:8 22;animation:airflow-travel 4s linear infinite}
+.room[data-hvac=holding] .airflow-field path,.room[data-hvac=eco] .airflow-field path{animation-play-state:paused}
+.climate-help{font-size:8px!important;line-height:1.7;margin-top:18px;opacity:.65}
+.lighting-help{font-size:9px;line-height:1.6;margin-top:10px;color:#c9c4b8}.lighting-help[hidden]{display:none}#warmth:disabled{opacity:.3;cursor:not-allowed}.aurel .lighting-help{color:#69735e}
+.oriven .live-hero .climate-indicator{left:6%;bottom:115px}.aurel .climate-indicator{left:25px;bottom:100px}
+@keyframes airflow-travel{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes climate-fan{to{rotate:360deg}}
+@media(max-width:1050px) and (min-width:701px){.climate-indicator{left:18px;bottom:95px;min-width:155px;padding:8px 10px;gap:4px 8px}.climate-mode{font-size:9px}.thermostat-reading{font-size:7px}.climate-symbol{font-size:18px}.oriven .live-hero .climate-indicator{bottom:95px}}
+@media(max-width:700px){.climate-indicator,.aurel .climate-indicator,.oriven .live-hero .climate-indicator{left:12px;bottom:60px;padding:5px 8px;gap:2px 6px;min-width:0;grid-template-columns:15px 1fr;background:#102019a6}.climate-mode{font-size:8px}.thermostat-reading{font-size:7px;margin-top:2px}.climate-symbol{font-size:15px}.thermostat-scale{margin-top:3px;height:1px}.setpoint-label{font-size:5px;margin-bottom:0}.climate-mode-caption{font-size:6px;margin-top:2px}.climate-caption .temperature-stepper{gap:4px}.room-caption,.oriven .live-hero .room-caption{align-items:end;bottom:10px}.current-scene{font-size:19px}.airflow-field{opacity:calc(var(--airflow-strength)*.6);width:22%;height:35%}.climate-help{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){.photo-stack img,.artificial-light,.climate-indicator,.airflow-field,.thermostat-scale i,.cinema-reflection{transition:none!important}.climate-symbol,.airflow-field path{animation:none!important}}
+@media(max-width:700px){.climate-indicator,.aurel .climate-indicator,.oriven .live-hero .climate-indicator{display:flex;align-items:center;gap:6px;bottom:56px;padding:4px 7px;min-height:22px}.climate-indicator>div{display:flex;align-items:center;gap:8px}.climate-symbol{font-size:13px;line-height:1}.climate-mode{font-size:8px}.thermostat-reading{font-size:7px;margin:0}.thermostat-scale{display:none}}
